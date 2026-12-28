@@ -340,7 +340,7 @@ SDKs' drainers upgraded first because an old drainer posts an unknown type to th
 ## 13. Owner rulings (2026-12-03)
 
 1. **Mail is always delegated to the platform.** No provider driver in the framework. This amends
-   [`framework-plumbing.md`](../framework-plumbing.md) section 6, which planned SES, SMTP and
+   `framework-plumbing.md` section 6, which planned SES, SMTP and
    SendGrid drivers in the process behind a `metered` wrapper.
 2. **The local driver is a log**, for development and tests; nothing more for now.
 3. **Rendering is the application's.** The platform holds no templates.

@@ -16,7 +16,7 @@ the four drivers, the admin section and the vectors of section 9).
 
 Builds on: [core](/framework/specs/core/) (`ClientId`, `Context`, `MonotonicClock`, `Metrics`, `Health`),
 [config and code](/framework/specs/config-and-code/) (definitions are code, values are data), [database and
-redis](database-and-redis.md), [admin](/framework/specs/admin/) (sections, operators-only gate), and
+redis](/framework/specs/database-and-redis/), [admin](/framework/specs/admin/) (sections, operators-only gate), and
 [flowcatalyst](/framework/specs/logres/) (`PlatformClient`, `DefinitionSync`, `X-On-Behalf-Of`).
 
 ## 1. What a feature flag is (and is not)

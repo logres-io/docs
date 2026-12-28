@@ -124,7 +124,7 @@ check is up, `criticality(name)` says which a check ran with.
 
 ## 2. Named instances and drivers
 
-*Amended 2026-12-22 ([`.env` files](env-files.md), section 7): database and Redis instances are named in
+*Amended 2026-12-22 ([`.env` files](/framework/specs/env-files/), section 7): database and Redis instances are named in
 code and their keys are declared settings; the instance sections below, `database.default` and
 `redis.default` are gone.*
 
@@ -297,7 +297,7 @@ on the zero client or the zero Context, `EachClient` on the zero base Context.
 
 ## 4. Config
 
-*Amended 2026-12-22 ([`.env` files](env-files.md)): the YAML files are replaced by `.env` and
+*Amended 2026-12-22 ([`.env` files](/framework/specs/env-files/)): the YAML files are replaced by `.env` and
 `.env.local`, read only when `APP_ENV` is `local` or `test`; applications give defaults in code; a YAML
 configuration file fails start-up. "Sources" and "Secrets" below are superseded by that contract.*
 

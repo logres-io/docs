@@ -18,6 +18,9 @@ export const prune = ['src/content/docs/framework/specs'];
 // platform-side service ships in the next platform release.
 const PLATFORM_PENDING = new Set(['mail.md', 'metering.md', 'document-links.md']);
 
+// How the framework itself is built: of use to its maintainers, not to people who search the web.
+const NOT_INDEXED = new Set(['build.md', 'go-build.md', 'rust-build.md']);
+
 const ACRONYM_START = /^(HTTP|MCP|SPA|OpenAPI|Go|Rust|Logres|FlowCatalyst|SQL|UI|ID|TSID|OIDC)\b/;
 const SLUG_MAP = { flowcatalyst: 'logres' };
 const mapSlug = (slug) => SLUG_MAP[slug] ?? slug;
@@ -53,8 +56,12 @@ function extractTitle(headingLine, slug) {
  * - Absolute URLs (`http(s)://`, `mailto:`, `/`, `#`) -> preserved as-is
  */
 function rewriteLinks(markdown, siblingSlugs) {
-	const rewriteProseSegment = (seg) =>
-		seg.replace(/(?<!!)\[([^\]]+)\]\(([^)]+)\)/g, (full, label, target) => {
+	// A code span, kept as it is, or a link. A link's label may hold code spans and may run over a line
+	// end, so prose is matched as a whole and not line by line. Neither crosses a blank line.
+	const CODE_OR_LINK = /(`+)(?:(?!\n[ \t]*\n)[^`])+\1|(?<!!)\[((?:`[^`\n]*`|(?!\n[ \t]*\n)[^\]`])+)\]\(([^)\n]+)\)/g;
+	const rewriteProse = (text) =>
+		text.replace(CODE_OR_LINK, (full, _ticks, label, target) => {
+			if (label === undefined) return full;
 			const trimmed = target.trim();
 			if (/^(?:https?:|mailto:|#|\/)/i.test(trimmed)) return full;
 			const sib = /^([a-z0-9-]+)\.md(#[^\s)]+)?$/i.exec(trimmed);
@@ -62,18 +69,17 @@ function rewriteLinks(markdown, siblingSlugs) {
 				return `[${label}](/framework/specs/${mapSlug(sib[1])}/${sib[2] ?? ''})`;
 			}
 			// Relative link pointing outside docs/contracts/ (internal framework design notes):
-			// keep the label so Starlight's link validator never sees a broken relative path.
+			// keep the label, since the page it names is not on this site.
 			return label;
 		});
 
-	const rewriteLineOutsideInlineCode = (line) => {
-		// Split by inline code spans (`...` or ``...``) while preserving them verbatim.
-		const parts = line.split(/(`+[^`\n]*`+)/g);
-		return parts.map((part, idx) => (idx % 2 === 1 ? part : rewriteProseSegment(part))).join('');
-	};
-
 	const lines = markdown.split('\n');
 	const out = [];
+	let prose = [];
+	const flush = () => {
+		if (prose.length) out.push(rewriteProse(prose.join('\n')));
+		prose = [];
+	};
 	let inFence = false;
 	let fenceChar = '';
 	let fenceLen = 0;
@@ -81,6 +87,7 @@ function rewriteLinks(markdown, siblingSlugs) {
 	for (const line of lines) {
 		const fenceMatch = /^\s*(`{3,}|~{3,})/.exec(line);
 		if (fenceMatch) {
+			flush();
 			const seq = fenceMatch[1];
 			if (!inFence) {
 				inFence = true;
@@ -92,8 +99,10 @@ function rewriteLinks(markdown, siblingSlugs) {
 			out.push(line);
 			continue;
 		}
-		out.push(inFence ? line : rewriteLineOutsideInlineCode(line));
+		if (inFence) out.push(line);
+		else prose.push(line);
 	}
+	flush();
 
 	return out.join('\n');
 }
@@ -130,7 +139,7 @@ description: ${JSON.stringify(description)}
 sources:
   - ${JSON.stringify(`fw:docs/contracts/${filename}`)}
 generated: true
----
+${NOT_INDEXED.has(filename) ? "head:\n  - tag: meta\n    attrs:\n      name: robots\n      content: noindex\n" : ''}---
 
 :::note[Source]
 This page mirrors the framework contract \`docs/contracts/${filename}\` and is normative. Requirement wording (MUST, SHOULD, MAY) is as in the source. Java names are given where the shape matters; the rules are language-neutral.

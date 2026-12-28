@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
+import sitemap from '@astrojs/sitemap';
 import mermaid from 'astro-mermaid';
 import vue from '@astrojs/vue';
 import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-sections';
@@ -33,6 +34,9 @@ export default defineConfig({
 		'/framework/specs/flowcatalyst': '/framework/specs/logres/',
 	},
 	integrations: [
+		// Starlight adds a sitemap of every page unless there is one. The pages left out are those that
+		// scripts/generate/specs.mjs marks `noindex`.
+		sitemap({ filter: (page) => !/\/framework\/specs\/(?:build|go-build|rust-build)\/$/.test(page) }),
 		// Must come before Starlight so its remark plugin sees code fences first.
 		mermaid({ theme: 'neutral', autoTheme: true }),
 		starlight({

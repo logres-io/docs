@@ -666,7 +666,7 @@ by `usecase`) and their receivers (`go/flowcatalyst`):
   local driver (section 6a) share it; nothing else may import it.
 
 The functions, in Go: `longrun.Declare(app, web, options)`, `Declared.Build(ctx, boot, db,
-partitions, options)`, `longrun.Table(retention)`, `longrun.NewKindP, C, R`,
+partitions, options)`, `longrun.Table(retention)`, `longrun.NewKind[P, C, R](name, limits)`,
 `longrun.Handle(runs, kind, step)`, `longrun.Start(runs, cx, kind, params)` with `Started.ID()` and
 `Started.Step()`, `Runs.Deliver(ctx, cx, delivery)`, `Runs.DeliverTo(application, targetURL)`,
 `Runs.Routes()`, `Runs.Accepted`, `Runs.View`, `Runs.List`, `Runs.Cancel`, `Runs.Read`, and in the

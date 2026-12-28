@@ -19,7 +19,7 @@ recommended defaults, each recorded there.
 
 Builds on: [core](/framework/specs/core/) (`Context.permissions`, section 3), [http](/framework/specs/http/) (the error
 envelope), [openapi](/framework/specs/openapi/) (typed operations, `x-fw-permission`), [sessions and
-login](sessions-and-login.md) (the session's `permissions`, 4.5 client rules, section 7.3 the
+login](/framework/specs/sessions-and-login/) (the session's `permissions`, 4.5 client rules, section 7.3 the
 permission mapping), [flowcatalyst](/framework/specs/logres/) (definitions sync; section 5 platform work).
 
 ## 1. What an application admin is

@@ -4,6 +4,11 @@ description: "Normative contract: build, BOM and publishing."
 sources:
   - "fw:docs/contracts/build.md"
 generated: true
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex
 ---
 
 :::note[Source]

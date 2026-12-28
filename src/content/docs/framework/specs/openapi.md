@@ -11,10 +11,10 @@ This page mirrors the framework contract `docs/contracts/openapi.md` and is norm
 :::
 
 Status: written 2026-10-14, before any code, for the UI direction decided that day (Nuxt UI SPA as
-the primary UI for the Java and Go frameworks; [`../handover.md`](../handover.md), "UI direction").
-*Built in Java with MO (2026-10-14); amendments found by the build are marked (MO). Built in Go with G3 (2026-10-15, `httpfw/openapi`, `httpfw/validate`): the three vectors of section 10 pass byte for byte; Go's differences are listed in [`../go/milestones.md`](../go/milestones.md) under "G3 as built" (a pointer field needs `omitzero`; `int`, unsigned and `float32` are refused; the declaration is `Declared.Operations` and the command a `fw` declaration-phase command). Built in TypeScript 2026-12-17 (`@seroni/openapi`: `operation`,
+the primary UI for the Java and Go frameworks; `../handover.md`, "UI direction").
+*Built in Java with MO (2026-10-14); amendments found by the build are marked (MO). Built in Go with G3 (2026-10-15, `httpfw/openapi`, `httpfw/validate`): the three vectors of section 10 pass byte for byte; Go's differences are listed in `../go/milestones.md` under "G3 as built" (a pointer field needs `omitzero`; `int`, unsigned and `float32` are refused; the declaration is `Declared.Operations` and the command a `fw` declaration-phase command). Built in TypeScript 2026-12-17 (`@seroni/openapi`: `operation`,
 `bind`, `emitDocument`, `openapiCommand`): the vectors of section 10 pass byte for byte.* The **document rules** (sections 4 to 9) are language-neutral: the Java
-emitter (`framework-http`) and the Go emitter (`httpfw`, [`../go/capabilities.md`](../go/capabilities.md)
+emitter (`framework-http`) and the Go emitter (`httpfw`, `../go/capabilities.md`
 section 5, decision 18) produce the same document for the same API, checked by a shared conformance
 vector (section 10). The **declaration API** (sections 2 and 3) is described in its Java shape; Go's
 shape is in the Go capabilities page and follows the same rules.
@@ -631,7 +631,7 @@ plugins: [
 ],
 ```
 
-Two settings the build found necessary (MU U2, [`../ui/u2.md`](../ui/u2.md); hey-api 0.99.0):
+Two settings the build found necessary (MU U2, `../ui/u2.md`; hey-api 0.99.0):
 
 - **`@hey-api/client-fetch` with `baseUrl: false`.** The document has no `servers` (section 4: the
   SPA calls its own origin). Without the setting, hey-api reads a bare input such as `openapi.json`
@@ -666,7 +666,7 @@ Two settings the build found necessary (MU U2, [`../ui/u2.md`](../ui/u2.md); hey
   and after the generator); then `vite build` and
   `vue-tsc --build`, so a renamed field, a removed operation or a changed enum is a type error in
   the pages that use it.
-- The toolchain, lint and tsconfig rules are those of [`../go/ui.md`](../go/ui.md) sections 2, 3
+- The toolchain, lint and tsconfig rules are those of `../go/ui.md` sections 2, 3
   and 6, which now apply to the shared UI package and to every application's `web/`.
 
 ## 12. Tests (Java)
@@ -692,7 +692,7 @@ Two settings the build found necessary (MU U2, [`../ui/u2.md`](../ui/u2.md); hey
   (`client/`, `core/`) do not compile under `exactOptionalPropertyTypes` (the UI package must exclude
   them from that flag), and its Zod plugin writes `int64` as `z.coerce.bigint()` while the type is
   `number` (to configure in the UI package). U0 pinned 0.99.0 and checked a hand-written document
-  to these rules ([`../ui/u0.md`](../ui/u0.md)) with the same findings for the runtime files; the
+  to these rules (`../ui/u0.md`) with the same findings for the runtime files; the
   emitted documents have not been run through 0.99.0 yet (U3 does, from
   `examples/orders-demo/web/openapi.json`).
 - *As built (MO):* the documents are validated in the Maven build against the OpenAPI Initiative's

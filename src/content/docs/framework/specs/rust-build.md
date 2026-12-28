@@ -4,6 +4,11 @@ description: "Normative contract: the Rust build."
 sources:
   - "fw:docs/contracts/rust-build.md"
 generated: true
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex
 ---
 
 :::note[Source]
@@ -11,8 +16,8 @@ This page mirrors the framework contract `docs/contracts/rust-build.md` and is n
 :::
 
 Status: R0 (2026-10-12); sections 3 and 7 amended 2026-12-07 (owner rulings of that day: the names
-are settled, releases are git tags). The Rust counterpart of [`build.md`](build.md). Design:
-[`../rust/design.md`](../rust/design.md) section 2.
+are settled, releases are git tags). The Rust counterpart of [`build.md`](/framework/specs/build/). Design:
+`../rust/design.md` section 2.
 
 ## 1. Where it lives
 

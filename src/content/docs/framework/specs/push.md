@@ -521,7 +521,7 @@ In `conformance/push/`, shared by Go and Java (and later Rust and the gateway):
 - `spelling.json` (2026-11-19, written by Java): tickets and stream tokens as issued and re-spelled
   every way, with the answer each gets; `issued-before.json`: tickets and stream tokens the Go and
   Java code issued before the spelling rule, which must still verify ([token
-  spelling](token-spelling.md)).
+  spelling](/framework/specs/token-spelling/)).
 
 ## 14. Tests (contract test suite, each driver)
 

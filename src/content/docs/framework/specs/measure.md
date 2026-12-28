@@ -10,7 +10,7 @@ generated: true
 This page mirrors the framework contract `docs/contracts/measure.md` and is normative. Requirement wording (MUST, SHOULD, MAY) is as in the source. Java names are given where the shape matters; the rules are language-neutral.
 :::
 
-Status: owner rulings 2026-11-03 (plan and reasoning: [`../money-and-units-plan.md`](../money-and-units-plan.md)).
+Status: owner rulings 2026-11-03 (plan and reasoning: `../money-and-units-plan.md`).
 Java: module `framework-measure`. Go: packages `decimal`, `money`, `units` in the core module
 `github.com/flowcatalyst/framework/go`, standard library only. TypeScript (2026-12-17): `@seroni/measure`
 (`Decimal`, `Currency`, `Money`, `Unit`, `Quantity`, `Packaging`, `UnitPrice`), which compares the same vectors.
