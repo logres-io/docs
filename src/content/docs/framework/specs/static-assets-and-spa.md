@@ -12,12 +12,12 @@ This page mirrors the framework contract `docs/contracts/static-assets-and-spa.m
 
 Status: written 2026-10-14, before any code, for the UI direction decided that day; rulings 2, 4 and
 5 of section 12 confirmed by the owner the same day (Nuxt UI SPA as
-the primary UI for the Java and Go frameworks; [`../handover.md`](../handover.md), "UI direction").
+the primary UI for the Java and Go frameworks; `../handover.md`, "UI direction").
 *Built in Java 2026-10-14 (MS, `framework-http`); amendments the build found are marked "Amended
 2026-10-14 (MS)".* *Built in Go 2026-10-15 (G3, `httpfw/spa`; `conformance/http/spa.json` passes; Go's default policy is the strict one). Java's default flipped to strict 2026-10-15 (G1 of `ui/u3.md`; the vector pins the strict default).* *Built in
 TypeScript 2026-12-14 (`@seroni/http`: `createSpaFromMemory`, `createSpaFromDirectory`, `SpaHandler`;
 `conformance/http/spa.json` passes, all 86 cases).* **Language-neutral**: Java (`framework-http`) builds it first and Go
-(`httpfw/spa`, [`../go/capabilities.md`](../go/capabilities.md) section 5) implements the same
+(`httpfw/spa`, `../go/capabilities.md` section 5) implements the same
 rules. Java names appear only where the Java shape is described.
 
 The reference is the FlowCatalyst platform's SPA handler as fixed on 2026-10-13
@@ -30,7 +30,7 @@ else is meant to answer as the platform answers.
 An application serves one built single-page application (Vite output: `index.html`, content-hashed
 files under `assets/`, a few unhashed files such as `favicon.ico`) next to its JSON API, from the
 same origin and the same process. The browser's sign-in, session and CSRF rules are those of
-[`sessions-and-login.md`](sessions-and-login.md); this contract is only about serving files.
+[`sessions-and-login.md`](/framework/specs/sessions-and-login/); this contract is only about serving files.
 
 - **The SPA is the router's fallback.** It is consulted only for a request whose **path matches no
   route** (http contract section 2). A path that matches a route with another method keeps the
@@ -240,7 +240,7 @@ The table is fixed so Java and Go answer the same bytes (the JDK's and Go's MIME
 
 ## 7. Content-Security-Policy
 
-- **Strict (the default, amended 2026-10-14 after U0):** the policy of [`../go/ui.md`](../go/ui.md) section 9 (`default-src
+- **Strict (the default, amended 2026-10-14 after U0):** the policy of `../go/ui.md` section 9 (`default-src
   'self'`, `script-src 'self'` plus the hashes the application passes for its inline snippets,
   `style-src 'self'`, `img-src 'self' data:`, `font-src 'self'`, `connect-src 'self'`,
   `frame-ancestors 'none'`, `base-uri 'none'`, `form-action 'self'`, `object-src 'none'`), with
@@ -264,7 +264,7 @@ The table is fixed so Java and Go answer the same bytes (the JDK's and Go's MIME
   `<base>` only: `frame-ancestors 'none'; object-src 'none'; base-uri 'self'`. It does not restrict
   scripts, styles or connections; an application whose pages cannot run under strict chooses it.
 - **Why strict is the default.** The owner ruled (2026-10-14) that strict becomes the default if U0
-  shows Nuxt UI runs under it. U0 ([`../ui/u0.md`](../ui/u0.md), commit 48a545b) verified it in
+  shows Nuxt UI runs under it. U0 (`../ui/u0.md`, commit 48a545b) verified it in
   Chromium under Playwright: the gallery (dashboard shell, modals, slideovers, popovers, menus, forms,
   tables, date inputs, toasts, both colour modes) produced no `securitypolicyviolation`, no console
   message about the policy and no request to another origin, with exactly the policy above, one
@@ -381,11 +381,11 @@ owner may reverse them.
    conditions of section 7); the baseline is the opt-in. *Owner, 2026-10-14: the strict policy
    becomes the default if U0 shows Nuxt UI runs under it.* The Java `Spa` default was flipped
    2026-10-15 (section 7).
-6. **No compression** (no precompressed `.br`/`.gz` siblings, as [`../go/ui.md`](../go/ui.md) section 9
+6. **No compression** (no precompressed `.br`/`.gz` siblings, as `../go/ui.md` section 9
    sketched): compression is outside the http contract; a proxy or CDN compresses. Both
    implementations leave it out so they answer the same bytes.
    *Amended 2026-11-02 (owner ruling R3):* the SPA handler still does not compress; the Go
-   server-rendered UI module has an opt-in compressor ([`server-rendered-ui.md`](server-rendered-ui.md)
+   server-rendered UI module has an opt-in compressor ([`server-rendered-ui.md`](/framework/specs/server-rendered-ui/)
    section 12), off by default, for deployments behind a proxy that does not compress (an AWS ALB).
 
 ## 13. Out of scope

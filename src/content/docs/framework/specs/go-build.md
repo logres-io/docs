@@ -4,14 +4,19 @@ description: "Normative contract: the Go build."
 sources:
   - "fw:docs/contracts/go-build.md"
 generated: true
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex
 ---
 
 :::note[Source]
 This page mirrors the framework contract `docs/contracts/go-build.md` and is normative. Requirement wording (MUST, SHOULD, MAY) is as in the source. Java names are given where the shape matters; the rules are language-neutral.
 :::
 
-Status: G0 (2026-10-14). The Go counterpart of [`build.md`](build.md) and
-[`rust-build.md`](rust-build.md). Design: [`../go/design.md`](../go/design.md) section 2.
+Status: G0 (2026-10-14). The Go counterpart of [`build.md`](/framework/specs/build/) and
+[`rust-build.md`](/framework/specs/rust-build/). Design: `../go/design.md` section 2.
 
 ## 1. Where it lives
 

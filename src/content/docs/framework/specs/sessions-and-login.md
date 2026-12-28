@@ -12,7 +12,7 @@ This page mirrors the framework contract `docs/contracts/sessions-and-login.md` 
 
 Status: M4c, written 2026-10-13 before the Java code; Java built the same day (`framework-auth`,
 `framework-auth-database`, `framework-auth-redis`). Amendments found by the build are marked.
-*Amended 2026-10-14 for the SPA (UI direction, [`../handover.md`](../handover.md)): section 4.5 (what
+*Amended 2026-10-14 for the SPA (UI direction, `../handover.md`): section 4.5 (what
 a single-page application relies on, the two endpoints as typed operations) and 4.4 (`endSessionUrl`
 omitted rather than `null`); both built with MO the same day.* **Language-neutral and JSON-first**: Java,
 Go, Rust and TypeScript implement the same endpoints, cookies, JSON shapes, error codes and
@@ -263,7 +263,7 @@ generated. Their components are fixed here, identical in every implementation an
   but `default`.
 
 In TypeScript the union narrows on `session.authenticated === true`. Verified at U0
-([`../ui/u0.md`](../ui/u0.md)): hey-api renders `const` as literal types (and `z.literal` in Zod).
+(`../ui/u0.md`): hey-api renders `const` as literal types (and `z.literal` in Zod).
 *Also checked with MO on the emitted `conformance/openapi/fixture.json` with hey-api 0.93.1, the
 platform's pin: the same.*
 
@@ -609,7 +609,7 @@ session cookie:
 5. Then, if the request has a body (a declared length greater than 0, from the server or the
    `Content-Length` header, or `Transfer-Encoding` present), its media type must be `application/json` or `application/*+json`: otherwise `415
    UNSUPPORTED_MEDIA_TYPE`. A request without a body needs no `Content-Type`.
-   *Amended 2026-11-02 (owner ruling R2, [`server-rendered-ui.md`](server-rendered-ui.md) section 8):* a route
+   *Amended 2026-11-02 (owner ruling R2, [`server-rendered-ui.md`](/framework/specs/server-rendered-ui/) section 8):* a route
    the application declares as a form route (server-rendered pages) also accepts
    `application/x-www-form-urlencoded` and `multipart/form-data`. Rules 1 to 4 still apply to it unchanged.
 
@@ -943,7 +943,7 @@ The application issues its own nonces:
   (the decoded value after `<kid>:`), the salt is empty (RFC 5869: a string of zero bytes), the
   output is 32 bytes. The MAC input is the ASCII bytes `fw-field-nonce` followed by the 8 bucket
   bytes. A valid nonce is exactly 24 bytes (32 characters) of canonical base64url ([token
-  spelling](token-spelling.md), added 2026-11-19: no `=`, `+`, `/` or whitespace); the 16 MAC bytes
+  spelling](/framework/specs/token-spelling/), added 2026-11-19: no `=`, `+`, `/` or whitespace); the 16 MAC bytes
   are compared in constant time, trying every configured key;
 - a nonce is valid when its bucket is the current or the previous one and its MAC verifies under
   the key derived from **any** configured cookie key, so key rotation does not break devices.

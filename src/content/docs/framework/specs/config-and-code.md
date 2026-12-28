@@ -18,7 +18,7 @@ that rule and the final state of every module; section 11 records what was rever
 
 It generalises MA item 10 (rate limiters built in code, [rate-limiting contract](/framework/specs/rate-limiting/)
 section 1) to every capability whose instances are a code fact. It amends the [core
-contract](core.md) section 2 (drivers) and the configuration sections of the [locks](/framework/specs/locks/),
+contract](/framework/specs/core/) section 2 (drivers) and the configuration sections of the [locks](/framework/specs/locks/),
 [HTTP client](/framework/specs/http-client/) and [secrets](/framework/specs/secrets/) contracts; where they disagree with this
 text, this text wins. The [database and Redis](/framework/specs/database-and-redis/), [HTTP](/framework/specs/http/),
 [background and metrics](/framework/specs/background-and-metrics/) and [FlowCatalyst](/framework/specs/logres/) contracts'
@@ -30,7 +30,7 @@ checked at load, ranges checked at start-up. The Rust implementation (R1, parked
 names for locks, secrets and HTTP clients from configuration; it follows this contract when it is
 resumed (the conformance vectors are unchanged by it, section 6).
 
-*Amended 2026-12-22 ([`.env` files](env-files.md)): configuration is given by the environment and, on a
+*Amended 2026-12-22 ([`.env` files](/framework/specs/env-files/)): configuration is given by the environment and, on a
 developer's machine, `.env` files instead of YAML; database and Redis instances are named in code
 (sections 2.1, 3.2 and 3.3); `database.default` and `redis.default` are removed keys.*
 
@@ -196,7 +196,7 @@ with the defaults and checks it gives: `enabled` (`true`), `base-url`, `applicat
 (`25s`, positive), `job-timeout` (`10m`, positive), `job-lock-lease` (`10m`, 1 s to 24 h),
 `completion-retry-delay` (`1s`, 0 to 1 min), `once-retention` (`30d`, positive),
 `once-purge-interval` (`1h`, positive). The full list with types and defaults is the `keys` of
-[`conformance/config/logres-keys.json`](../../conformance/config/logres-keys.json); a language's
+`conformance/config/logres-keys.json`; a language's
 module declares exactly those settings (every `flowcatalyst.*` setting of the module, wherever the
 language declares it) and its tests compare.
 
@@ -365,7 +365,7 @@ No key under `app`, `http`, `logres`, `flowcatalyst`, `database.instances.*` (ot
 A module renames a setting without breaking a deployment by declaring the old key as a **legacy
 key** of the setting. This is a feature of core configuration: core knows nothing about which module
 uses it. Its first user is the integration module (section 3.5: `flowcatalyst.*` became `logres.*`).
-Vector: [`conformance/config/logres-keys.json`](../../conformance/config/logres-keys.json).
+Vector: `conformance/config/logres-keys.json`.
 
 **Declaration.**
 

@@ -31,7 +31,7 @@ warning per setting at start-up; one source giving both spellings of a setting f
 mechanism, the rules and the legacy component `flowcatalyst` that the module also claims are in
 [config and code](/framework/specs/config-and-code/) section 8a, and the full list of settings (key, legacy key,
 environment names, type, default, secret) is the vector
-[`conformance/config/logres-keys.json`](../../conformance/config/logres-keys.json), which every language's
+`conformance/config/logres-keys.json`, which every language's
 module declares exactly. The legacy keys are removed only in a major version. Not renamed: the module id
 `flowcatalyst` (it is a key of `fw_schema_history`), the table names, the health check names
 `flowcatalyst` and `outbox`, the `/fc` default of `logres.receivers.path`, wire formats and header
